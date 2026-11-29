@@ -23,7 +23,7 @@ archive-dlurl = "https://archive.org/download/geologically/apks/com.google.andro
 uptodown-dlurl = "https://youtube.en.uptodown.com/android"
 enable-update-checks = true
 
-[Music-Morphe]
+[YT-Music-Morphe]
 enabled = true
 app-name = "Music"
 rv-brand = "Morphe"
@@ -47,6 +47,7 @@ enable-update-checks = true
 enabled = true
 app-name = "TikTok"
 rv-brand = "Morphe"
+version = "47.4.3"
 build-mode = "both"
 arch = "arm64-v8a"
 patches-source = "icysymmetra/tiktok-patches-for-morphe"
@@ -64,6 +65,7 @@ enable-update-checks = true
 enabled = true
 app-name = "Twitter"
 rv-brand = "Piko"
+version = "12.45.1-prod.01"
 build-mode = "both"
 arch = "arm64-v8a"
 patches-source = "crimera/piko"
