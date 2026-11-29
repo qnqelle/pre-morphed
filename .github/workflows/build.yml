@@ -25,6 +25,14 @@ jobs:
           fetch-depth: 0
           submodules: true
 
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install apkeep
+        run: |
+          cargo install --git https://github.com/EFForg/apkeep.git --locked
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
       - name: Check alternative repo env
         env:
           GH_TOKEN_ALT: ${{ secrets.GH_TOKEN_ALT }}

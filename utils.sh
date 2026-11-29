@@ -5,7 +5,7 @@ CWD=$(pwd)
 TEMP_DIR="temp"
 BIN_DIR="bin"
 BUILD_DIR="build"
-DL_SRCS=("direct" "archive" "apkmirror")
+DL_SRCS=("direct" "apkpure" "archive" "apkmirror")
 
 if [ "${GH_TOKEN-}" ]; then GH_HEADER="Authorization: token ${GH_TOKEN}"; else GH_HEADER=; fi
 if [ "${GH_REPO-}" ]; then GITHUB_REPOSITORY="${GH_REPO}"; fi
@@ -375,6 +375,104 @@ merge_splits() {
 		return 1
 	fi
 	rm "${output}.idsig" "${output}-unsigned" 2>/dev/null || :
+	return 0
+}
+
+# -------------------- apkpure --------------------
+get_apkpure_resp() {
+	local pkg="$1"
+
+	if [[ ! "$pkg" =~ ^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+$ ]]; then
+		epr "Invalid APKPure package name: $pkg"
+		return 1
+	fi
+
+	if ! command -v apkeep >/dev/null 2>&1; then
+		epr "apkeep is not installed"
+		return 1
+	fi
+
+	__APKPURE_PKG_NAME__="$pkg"
+}
+
+get_apkpure_pkg_name() {
+	echo "$__APKPURE_PKG_NAME__"
+}
+
+get_apkpure_vers() {
+	local resp
+
+	resp=$(apkeep -l \
+		-a "$__APKPURE_PKG_NAME__" \
+		-d apk-pure \
+		-o output_format=json 2>/dev/null) || return 1
+
+	jq -er --arg pkg "$__APKPURE_PKG_NAME__" \
+		'.apps[$pkg].available_versions[]?.version // empty' \
+		<<<"$resp"
+}
+
+dl_apkpure() {
+	local pkg="$__APKPURE_PKG_NAME__"
+	local version="$2"
+	local output="$3"
+	local arch="$4"
+	local tmpdir="${output}-apkpure-tmp"
+	local apk_arch="$arch"
+	local options="acknowledge_dangers=true"
+	local downloaded app_arg
+
+	if [ "$arch" = "arm-v7a" ]; then
+		apk_arch="armeabi-v7a"
+	fi
+
+	if [ "$apk_arch" != "all" ]; then
+		options+=",arch=${apk_arch}"
+	fi
+
+	app_arg="${pkg}@${version}"
+
+	rm -rf "$tmpdir"
+	mkdir -p "$tmpdir" || return 1
+
+	pr "Downloading ${pkg} ${version} (${apk_arch}) from APKPure"
+
+	if ! apkeep -a "$app_arg" \
+		-d apk-pure \
+		-o "$options" \
+		"$tmpdir"; then
+		rm -rf "$tmpdir"
+		return 1
+	fi
+
+	downloaded=$(find "$tmpdir" -maxdepth 1 -type f \
+		\( -iname "*.apk" -o -iname "*.xapk" \) \
+		-print -quit)
+
+	if [ -z "$downloaded" ]; then
+		epr "APKPure did not produce an APK or XAPK for ${pkg}"
+		rm -rf "$tmpdir"
+		return 1
+	fi
+
+	if [[ "$downloaded" == *.xapk ]]; then
+		if ! mv "$downloaded" "${output}.apkm"; then
+			rm -rf "$tmpdir"
+			return 1
+		fi
+
+		if ! merge_splits "${output}.apkm" "$output"; then
+			rm -rf "$tmpdir"
+			return 1
+		fi
+	else
+		if ! mv "$downloaded" "$output"; then
+			rm -rf "$tmpdir"
+			return 1
+		fi
+	fi
+
+	rm -rf "$tmpdir"
 	return 0
 }
 
