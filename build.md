@@ -1,6 +1,7 @@
 Gboard-Morphe: 18.5.4.993608717-release-arm64-v8a  
 GooglePhotos-Morphe: 7.98.0.1001971222  
 Instagram-Piko: 456.0.0.53.78  
+Music-Morphe: 9.30.53  
 YouTube-Morphe: 21.30.216  
 
 Install [ReVanced GmsCore](https://github.com/ReVanced/GmsCore/releases/latest) or [Morphe MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) for non-root YouTube and YouTube Music APKs  
