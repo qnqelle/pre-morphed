@@ -33,6 +33,18 @@ jobs:
           cargo install --git https://github.com/EFForg/apkeep.git --locked
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
+      - name: Debug APKPure output
+        if: always()
+        run: |
+          echo "=== APKPure version list: TikTok ==="
+          apkeep -l -a com.zhiliaoapp.musically -d apk-pure
+
+          echo "=== APKPure version list: YouTube Music ==="
+          apkeep -l -a com.google.android.apps.youtube.music -d apk-pure
+
+          echo "=== Downloaded APK files ==="
+          find temp -type f \( -iname "*.apk" -o -iname "*.xapk" -o -iname "*.apkm" \) -print
+
       - name: Check alternative repo env
         env:
           GH_TOKEN_ALT: ${{ secrets.GH_TOKEN_ALT }}
