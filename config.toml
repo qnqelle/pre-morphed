@@ -51,15 +51,13 @@ version = "47.4.3"
 build-mode = "both"
 arch = "arm64-v8a"
 patches-source = "icysymmetra/tiktok-patches-for-morphe"
-included-patches = [
-    "AMOLED dark theme",
-    "Hide Play Store update offer",
-    "Look like the store app",
-    "Skip first-launch setup"
-]
 patcher-args = """
+-e 'AMOLED dark theme' \
+-e 'Hide Play Store update offer' \
+-e 'Look like the store app' \
+-e 'Skip first-launch setup' \
 -e 'Accent color' \
--OfollowWallpaper=true \
+-OfollowWallpaper=true
 """
 apkpure-dlurl = "com.zhiliaoapp.musically"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly"
@@ -75,59 +73,58 @@ build-mode = "both"
 arch = "arm64-v8a"
 patches-source = "crimera/piko"
 patches-version = "dev"
-
-included-patches = [
-    "NewX: Remove ads",
-    "NewX: Disable blur effects",
-    "NewX: Restore Twitter branding",
-    "NewX: Browse tweet object",
-    "NewX: Open canonical URLs",
-    "NewX: Crash logs",
-    "NewX: Custom font",
-    "NewX: Custom sharing domain",
-    "NewX: Permanent share links",
-    "NewX: Remove share tracking parameters",
-    "NewX: Customize drawer items",
-    "NewX: Theme",
-    "NewX: Feature switch overrides",
-    "NewX: Enable quality-of-life feature flags",
-    "NewX: Customize inline actions",
-    "NewX: Inline download button",
-    "NewX: Redirect downloads to chosen folder",
-    "NewX: Customize media menu items",
-    "NewX: Set default media tab",
-    "NewX: Gallery profile Photos tab",
-    "NewX: Customize navigation bar",
-    "NewX: Hide post author actions",
-    "NewX: Hide post reply bar",
-    "NewX: Customize post menu items",
-    "NewX: Set default profile post sorting",
-    "NewX: Customize profile tabs",
-    "NewX: Set default reply sorting",
-    "NewX: Server error logging",
-    "NewX: Disable video player scrolling",
-    "NewX: Hide premium upsell",
-    "NewX: Unlock color customization",
-    "NewX: Unlock downloads",
-    "NewX: Customize timeline tabs",
-    "NewX: Disable automatic timeline refresh",
-    "NewX: Filter For You by topic",
-    "NewX: Hide AI-generated posts",
-    "NewX: Hide Discover more",
-    "NewX: Hide compose button",
-    "NewX: Hide new posts pill",
-    "NewX: Hide post dividers",
-    "NewX: Hide Spaces bar",
-    "NewX: Hide timeline tabs bar",
-    "NewX: Hide who to follow",
-    "NewX: Restore pinned home tab",
-    "NewX: Restore timeline position",
-    "NewX: Show poll results",
-    "NewX: Show sensitive media",
-    "NewX: Hide posts by verified account type",
-    "NewX: Filter posts by keyword",
-    "NewX: Translator"
-]
+patcher-args = """
+-e 'NewX: Remove ads' \
+-e 'NewX: Disable blur effects' \
+-e 'NewX: Restore Twitter branding' \
+-e 'NewX: Browse tweet object' \
+-e 'NewX: Open canonical URLs' \
+-e 'NewX: Crash logs' \
+-e 'NewX: Custom font' \
+-e 'NewX: Custom sharing domain' \
+-e 'NewX: Permanent share links' \
+-e 'NewX: Remove share tracking parameters' \
+-e 'NewX: Customize drawer items' \
+-e 'NewX: Theme' \
+-e 'NewX: Feature switch overrides' \
+-e 'NewX: Enable quality-of-life feature flags' \
+-e 'NewX: Customize inline actions' \
+-e 'NewX: Inline download button' \
+-e 'NewX: Redirect downloads to chosen folder' \
+-e 'NewX: Customize media menu items' \
+-e 'NewX: Set default media tab' \
+-e 'NewX: Gallery profile Photos tab' \
+-e 'NewX: Customize navigation bar' \
+-e 'NewX: Hide post author actions' \
+-e 'NewX: Hide post reply bar' \
+-e 'NewX: Customize post menu items' \
+-e 'NewX: Set default profile post sorting' \
+-e 'NewX: Customize profile tabs' \
+-e 'NewX: Set default reply sorting' \
+-e 'NewX: Server error logging' \
+-e 'NewX: Disable video player scrolling' \
+-e 'NewX: Hide premium upsell' \
+-e 'NewX: Unlock color customization' \
+-e 'NewX: Unlock downloads' \
+-e 'NewX: Customize timeline tabs' \
+-e 'NewX: Disable automatic timeline refresh' \
+-e 'NewX: Filter For You by topic' \
+-e 'NewX: Hide AI-generated posts' \
+-e 'NewX: Hide Discover more' \
+-e 'NewX: Hide compose button' \
+-e 'NewX: Hide new posts pill' \
+-e 'NewX: Hide post dividers' \
+-e 'NewX: Hide Spaces bar' \
+-e 'NewX: Hide timeline tabs bar' \
+-e 'NewX: Hide who to follow' \
+-e 'NewX: Restore pinned home tab' \
+-e 'NewX: Restore timeline position' \
+-e 'NewX: Show poll results' \
+-e 'NewX: Show sensitive media' \
+-e 'NewX: Hide posts by verified account type' \
+-e 'NewX: Filter posts by keyword' \
+-e 'NewX: Translator'
+"""
 apkpure-dlurl = "com.twitter.android"
 apkmirror-dlurl = "https://apkmirror.com/apk/x-corp/twitter"
 archive-dlurl = "https://archive.org/download/geologically/apks/com.twitter.android"
