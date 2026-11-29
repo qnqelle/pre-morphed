@@ -404,12 +404,15 @@ get_apkpure_vers() {
 
 	resp=$(apkeep -l \
 		-a "$__APKPURE_PKG_NAME__" \
-		-d apk-pure \
-		-o output_format=json 2>/dev/null) || return 1
+		-d apk-pure 2>/dev/null) || return 1
 
-	jq -er --arg pkg "$__APKPURE_PKG_NAME__" \
-		'.apps[$pkg].available_versions[]?.version // empty' \
-		<<<"$resp"
+	# Extract the comma-separated version list after the pipe.
+	# Ignore headings and any non-version text.
+	printf '%s\n' "$resp" |
+		awk -F'|' '/^[[:space:]]*\|/ { print $2 }' |
+		tr ',' '\n' |
+		sed 's/^[[:space:]]*//; s/[[:space:]]*$//' |
+		grep -E '^[0-9]+([.][0-9A-Za-z]+)*([+-][0-9A-Za-z.-]+)?$'
 }
 
 dl_apkpure() {
@@ -444,6 +447,15 @@ dl_apkpure() {
 		rm -rf "$tmpdir"
 		return 1
 	fi
+
+	echo "=== APKPure archive inspection ==="
+	find "$tmpdir" -maxdepth 3 -type f -print
+
+	for file in "$tmpdir"/*.xapk "$tmpdir"/*.apk; do
+		[ -f "$file" ] || continue
+		echo "=== Contents of $file ==="
+		unzip -l "$file" | head -40
+	done
 
 	downloaded=$(find "$tmpdir" -maxdepth 1 -type f \
 		\( -iname "*.apk" -o -iname "*.xapk" \) \
