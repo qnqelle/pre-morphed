@@ -42,8 +42,8 @@ jobs:
           echo "=== APKPure version list: YouTube Music ==="
           apkeep -l -a com.google.android.apps.youtube.music -d apk-pure
 
-          echo "=== Downloaded APK files ==="
-          find temp -type f \( -iname "*.apk" -o -iname "*.xapk" -o -iname "*.apkm" \) -print
+          echo "=== Remaining APKPure temporary files ==="
+          find . -type f \( -iname "*.apk" -o -iname "*.xapk" -o -iname "*.apkm" \) -print || true
 
       - name: Check alternative repo env
         env:

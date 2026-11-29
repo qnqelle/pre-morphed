@@ -449,12 +449,12 @@ dl_apkpure() {
 	fi
 
 	echo "=== APKPure archive inspection ==="
-	find "$tmpdir" -maxdepth 3 -type f -print
+	find "$tmpdir" -type f -print
 
 	for file in "$tmpdir"/*.xapk "$tmpdir"/*.apk; do
-		[ -f "$file" ] || continue
-		echo "=== Contents of $file ==="
-		unzip -l "$file" | head -40
+    	[ -f "$file" ] || continue
+    	echo "=== Contents of $file ==="
+    	unzip -l "$file" | head -40
 	done
 
 	downloaded=$(find "$tmpdir" -type f \
