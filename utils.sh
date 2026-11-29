@@ -457,9 +457,9 @@ dl_apkpure() {
 		unzip -l "$file" | head -40
 	done
 
-	downloaded=$(find "$tmpdir" -maxdepth 1 -type f \
-		\( -iname "*.apk" -o -iname "*.xapk" \) \
-		-print -quit)
+	downloaded=$(find "$tmpdir" -type f \
+    	\( -iname "*.apk" -o -iname "*.xapk" \) \
+    	-print -quit)
 
 	if [ -z "$downloaded" ]; then
 		epr "APKPure did not produce an APK or XAPK for ${pkg}"
