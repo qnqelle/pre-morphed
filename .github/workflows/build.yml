@@ -63,17 +63,7 @@ jobs:
           GH_REPO: ${{ vars.REPO_ALT || github.repository }}
           NEXT_VER_CODE: ${{ steps.next_ver_code.outputs.NEXT_VER_CODE }}
         run: |
-          CFG=config.toml
-          if git checkout origin/update build.md; then
-            echo "Updating config"
-            UPDATE_CFG=$(./build.sh config.toml --config-update)
-            if [ "$UPDATE_CFG" ]; then
-              echo "'$UPDATE_CFG'"
-              echo "$UPDATE_CFG" > config.json
-              CFG=config.json
-            fi
-          fi
-          ./build.sh "$CFG"
+          ./build.sh config.toml
 
       - name: Get output
         id: get_output
