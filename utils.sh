@@ -379,6 +379,7 @@ merge_splits() {
 }
 
 # -------------------- apkpure --------------------
+
 get_apkpure_resp() {
 	local pkg="$1"
 
@@ -404,10 +405,15 @@ get_apkpure_vers() {
 
 	resp=$(apkeep -l \
 		-a "$__APKPURE_PKG_NAME__" \
-		-d apk-pure 2>/dev/null) || return 1
+		-d apk-pure 2>/dev/null) || {
+		epr "Could not retrieve APKPure versions for $__APKPURE_PKG_NAME__"
+		return 1
+	}
 
-	# Extract the comma-separated version list after the pipe.
-	# Ignore headings and any non-version text.
+	# APKPure returns versions in a comma-separated line:
+	# | 36.5.4, 37.4.4, 37.5.3, ...
+	#
+	# Extract only the version list, then print one version per line.
 	printf '%s\n' "$resp" |
 		awk -F'|' '/^[[:space:]]*\|/ { print $2 }' |
 		tr ',' '\n' |
@@ -423,7 +429,13 @@ dl_apkpure() {
 	local tmpdir="${output}-apkpure-tmp"
 	local apk_arch="$arch"
 	local options="acknowledge_dangers=true"
-	local downloaded app_arg
+	local app_arg
+	local downloaded
+	local unpack_dir
+	local bundle_dir
+	local main_apk
+	local apkm
+	local file
 
 	if [ "$arch" = "arm-v7a" ]; then
 		apk_arch="armeabi-v7a"
@@ -431,6 +443,11 @@ dl_apkpure() {
 
 	if [ "$apk_arch" != "all" ]; then
 		options+=",arch=${apk_arch}"
+	fi
+
+	if ! command -v unzip >/dev/null 2>&1 || ! command -v zip >/dev/null 2>&1; then
+		epr "zip and unzip are required for APKPure downloads"
+		return 1
 	fi
 
 	app_arg="${pkg}@${version}"
@@ -444,41 +461,95 @@ dl_apkpure() {
 		-d apk-pure \
 		-o "$options" \
 		"$tmpdir"; then
+		epr "APKPure download failed for ${pkg} ${version}"
 		rm -rf "$tmpdir"
 		return 1
 	fi
 
-	echo "=== APKPure archive inspection ==="
-	find "$tmpdir" -type f -print
-
-	for file in "$tmpdir"/*.xapk "$tmpdir"/*.apk; do
-    	[ -f "$file" ] || continue
-    	echo "=== Contents of $file ==="
-    	unzip -l "$file" | head -40
-	done
-
+	# Find the downloaded APK or XAPK, including nested directories.
 	downloaded=$(find "$tmpdir" -type f \
-    	\( -iname "*.apk" -o -iname "*.xapk" \) \
-    	-print -quit)
+		\( -iname "*.apk" -o -iname "*.xapk" \) \
+		-print -quit)
 
 	if [ -z "$downloaded" ]; then
 		epr "APKPure did not produce an APK or XAPK for ${pkg}"
+		echo "APKPure output files:"
+		find "$tmpdir" -type f -print
 		rm -rf "$tmpdir"
 		return 1
 	fi
 
+	pr "APKPure downloaded: $(basename "$downloaded")"
+
+	# Handle XAPK archives containing a base APK and split APKs.
 	if [[ "$downloaded" == *.xapk ]]; then
-		if ! mv "$downloaded" "${output}.apkm"; then
+		unpack_dir="$tmpdir/unpacked"
+		bundle_dir="$tmpdir/bundle"
+		apkm="${output}.apkm"
+
+		mkdir -p "$unpack_dir" "$bundle_dir" || {
+			rm -rf "$tmpdir"
+			return 1
+		}
+
+		pr "Extracting APKPure XAPK"
+
+		if ! unzip -q "$downloaded" -d "$unpack_dir"; then
+			epr "Could not extract APKPure XAPK"
 			rm -rf "$tmpdir"
 			return 1
 		fi
 
-		if ! merge_splits "${output}.apkm" "$output"; then
+		# Find the main APK, excluding config split APKs.
+		main_apk=$(find "$unpack_dir" -maxdepth 1 -type f \
+			-iname "*.apk" ! -iname "config.*" \
+			-print -quit)
+
+		if [ -z "$main_apk" ]; then
+			epr "Could not find the main APK inside XAPK"
+			find "$unpack_dir" -type f -print
 			rm -rf "$tmpdir"
 			return 1
 		fi
+
+		# The builder expects the main APK to be named base.apk.
+		cp "$main_apk" "$bundle_dir/base.apk" || {
+			rm -rf "$tmpdir"
+			return 1
+		}
+
+		# Copy all split APKs into the archive.
+		while IFS= read -r -d '' file; do
+			[ "$file" = "$main_apk" ] && continue
+
+			cp "$file" "$bundle_dir/$(basename "$file")" || {
+				rm -rf "$tmpdir"
+				return 1
+			}
+		done < <(find "$unpack_dir" -maxdepth 1 -type f \
+			-iname "*.apk" -print0)
+
+		# Create an APKM-style ZIP with base.apk at its root.
+		rm -f "$apkm"
+
+		if ! zip -q -j "$apkm" "$bundle_dir"/*.apk; then
+			epr "Could not create APKM archive from XAPK"
+			rm -rf "$tmpdir"
+			return 1
+		fi
+
+		pr "Merging APKPure split APKs"
+
+		if ! merge_splits "$apkm" "$output"; then
+			epr "Could not merge APKPure split APKs for ${pkg}"
+			rm -rf "$tmpdir"
+			return 1
+		fi
+
+	# Handle a regular APK download.
 	else
 		if ! mv "$downloaded" "$output"; then
+			epr "Could not move downloaded APK into place"
 			rm -rf "$tmpdir"
 			return 1
 		fi

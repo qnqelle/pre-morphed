@@ -42,6 +42,9 @@ jobs:
           echo "=== APKPure version list: YouTube Music ==="
           apkeep -l -a com.google.android.apps.youtube.music -d apk-pure
 
+          echo "=== APKPure version list: Twitter ==="
+          apkeep -l -a com.twitter.android -d apk-pure
+
           echo "=== Remaining APKPure temporary files ==="
           find . -type f \( -iname "*.apk" -o -iname "*.xapk" -o -iname "*.apkm" \) -print || true
 
