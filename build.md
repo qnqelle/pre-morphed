@@ -4,6 +4,7 @@ Instagram-Piko: 456.0.0.53.78
 TikTok-Morphe: 47.4.3  
 Twitter-Piko: 12.45.1-prod.01  
 YT-Music-Morphe: 9.30.53  
+YouTube-Morphe: 21.30.216  
 
 Install [ReVanced GmsCore](https://github.com/ReVanced/GmsCore/releases/latest) or [Morphe MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) for non-root YouTube and YouTube Music APKs  
 (Optional) Use [zygisk-detach](https://github.com/j-hc/zygisk-detach/releases/latest) to detach YouTube and YouTube Music modules from the Play Store
