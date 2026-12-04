@@ -3,8 +3,7 @@ GooglePhotos-Morphe: 7.98.0.1001971222
 Instagram-Piko: 456.0.0.53.78  
 TikTok-Morphe: 47.4.3  
 Twitter-Piko: 12.45.1-prod.01  
-YT-Music-Morphe: 9.30.53  
-YouTube-Morphe: 21.30.216  
+YT-Music-Morphe: 9.35.54  
 
 Install [ReVanced GmsCore](https://github.com/ReVanced/GmsCore/releases/latest) or [Morphe MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) for non-root YouTube and YouTube Music APKs  
 (Optional) Use [zygisk-detach](https://github.com/j-hc/zygisk-detach/releases/latest) to detach YouTube and YouTube Music modules from the Play Store
@@ -19,8 +18,8 @@ Patches: jasonwu1994/Gboard-patches/patches-4.7.0.mpp
 [Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v4.7.0)
 
 CLI: MorpheApp/morphe-cli/morphe-desktop-2.6.3-all.jar  
-Patches: MorpheApp/morphe-patches/patches-2.4.0.mpp  
-[Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.4.0)
+Patches: MorpheApp/morphe-patches/patches-2.5.0.mpp  
+[Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0)
 
 Patches: rushiranpise/morphe-patches/patches-1.23.1.mpp  
 [Changelog](https://github.com/rushiranpise/morphe-patches/releases/tag/v1.23.1)  
