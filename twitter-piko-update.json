@@ -1,6 +1,6 @@
 {
   "version": "12.45.1-prod.01 (patches dev.8.mpp)",
-  "versionCode": 11,
-  "zipUrl": "https://github.com/qnqelle/pre-morphed/releases/download/11/twitter-piko-module-v12.45.1-prod.01-arm64-v8a.zip",
+  "versionCode": 12,
+  "zipUrl": "https://github.com/qnqelle/pre-morphed/releases/download/12/twitter-piko-module-v12.45.1-prod.01-arm64-v8a.zip",
   "changelog": "https://raw.githubusercontent.com/qnqelle/pre-morphed/update/build.md"
 }
