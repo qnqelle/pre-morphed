@@ -1,6 +1,6 @@
 {
-  "version": "456.0.0.53.78 (patches dev.7.mpp)",
-  "versionCode": 10,
-  "zipUrl": "https://github.com/qnqelle/pre-morphed/releases/download/10/instagram-piko-module-v456.0.0.53.78-arm64-v8a.zip",
+  "version": "456.0.0.53.78 (patches dev.8.mpp)",
+  "versionCode": 11,
+  "zipUrl": "https://github.com/qnqelle/pre-morphed/releases/download/11/instagram-piko-module-v456.0.0.53.78-arm64-v8a.zip",
   "changelog": "https://raw.githubusercontent.com/qnqelle/pre-morphed/update/build.md"
 }
