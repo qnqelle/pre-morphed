@@ -1,4 +1,4 @@
-Gboard-Morphe: 18.5.4.993608717-release-arm64-v8a  
+Gboard-Morphe: 18.8.3.1022711984-release-arm64-v8a  
 GooglePhotos-Morphe: 7.98.0.1001971222  
 Instagram-Piko: 456.0.0.53.78  
 TikTok-Morphe: 47.4.3  
@@ -14,8 +14,8 @@ Patches: crimera/piko/patches-3.12.0.mpp
 Patches: icysymmetra/tiktok-patches-for-morphe/patches-0.10.0.mpp  
 [Changelog](https://github.com/icysymmetra/tiktok-patches-for-morphe/releases/tag/v0.10.0)
 
-Patches: jasonwu1994/Gboard-patches/patches-4.7.0.mpp  
-[Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v4.7.0)
+Patches: jasonwu1994/Gboard-patches/patches-5.0.0.mpp  
+[Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.0.0)
 
 CLI: MorpheApp/morphe-cli/morphe-desktop-2.6.3-all.jar  
 Patches: MorpheApp/morphe-patches/patches-2.5.0.mpp  
