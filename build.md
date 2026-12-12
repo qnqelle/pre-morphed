@@ -8,8 +8,8 @@ YT-Music-Morphe: 9.35.54
 Install [ReVanced GmsCore](https://github.com/ReVanced/GmsCore/releases/latest) or [Morphe MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) for non-root YouTube and YouTube Music APKs  
 (Optional) Use [zygisk-detach](https://github.com/j-hc/zygisk-detach/releases/latest) to detach YouTube and YouTube Music modules from the Play Store
   
-Patches: crimera/piko/patches-3.12.0.mpp  
-[Changelog](https://github.com/crimera/piko/releases/tag/v3.12.0)
+Patches: crimera/piko/patches-3.13.0-dev.1.mpp  
+[Changelog](https://github.com/crimera/piko/releases/tag/v3.13.0-dev.1)
 
 Patches: icysymmetra/tiktok-patches-for-morphe/patches-0.10.0.mpp  
 [Changelog](https://github.com/icysymmetra/tiktok-patches-for-morphe/releases/tag/v0.10.0)
@@ -17,7 +17,7 @@ Patches: icysymmetra/tiktok-patches-for-morphe/patches-0.10.0.mpp
 Patches: jasonwu1994/Gboard-patches/patches-5.0.1.mpp  
 [Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.0.1)
 
-CLI: MorpheApp/morphe-cli/morphe-desktop-2.6.3-all.jar  
+CLI: MorpheApp/morphe-cli/morphe-desktop-2.7.0-all.jar  
 Patches: MorpheApp/morphe-patches/patches-2.5.0.mpp  
 [Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0)
 
