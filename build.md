@@ -17,7 +17,7 @@ Patches: icysymmetra/tiktok-patches-for-morphe/patches-0.11.0.mpp
 Patches: jasonwu1994/Gboard-patches/patches-5.1.0.mpp  
 [Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.1.0)
 
-CLI: MorpheApp/morphe-cli/morphe-desktop-2.7.0-all.jar  
+CLI: MorpheApp/morphe-cli/morphe-desktop-2.8.0-all.jar  
 Patches: MorpheApp/morphe-patches/patches-2.6.0.mpp  
 [Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0)
 
