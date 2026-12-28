@@ -21,5 +21,5 @@ CLI: MorpheApp/morphe-cli/morphe-desktop-2.9.0-all.jar
 Patches: MorpheApp/morphe-patches/patches-2.8.0.mpp  
 [Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0)
 
-Patches: rushiranpise/morphe-patches/patches-1.24.0.mpp  
-[Changelog](https://github.com/rushiranpise/morphe-patches/releases/tag/v1.24.0)  
+Patches: rushiranpise/morphe-patches/patches-1.25.0.mpp  
+[Changelog](https://github.com/rushiranpise/morphe-patches/releases/tag/v1.25.0)  
