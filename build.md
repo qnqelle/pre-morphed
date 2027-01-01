@@ -14,8 +14,8 @@ Patches: crimera/piko/patches-3.14.0-dev.3.mpp
 Patches: icysymmetra/tiktok-patches-for-morphe/patches-0.11.0.mpp  
 [Changelog](https://github.com/icysymmetra/tiktok-patches-for-morphe/releases/tag/v0.11.0)
 
-Patches: jasonwu1994/Gboard-patches/patches-5.3.0.mpp  
-[Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.3.0)
+Patches: jasonwu1994/Gboard-patches/patches-5.4.0.mpp  
+[Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.4.0)
 
 CLI: MorpheApp/morphe-cli/morphe-desktop-2.9.0-all.jar  
 Patches: MorpheApp/morphe-patches/patches-2.8.0.mpp  
